@@ -21,7 +21,7 @@ func seededConfig(t *testing.T) *Config {
 	path := filepath.Join(t.TempDir(), "seeded.json")
 	cfg, err := UpdateOrCreateConfig(ConfigInput{
 		ConfigPath:    path,
-		ManagementURL: "https://api.netbird.io:443",
+		ManagementURL: "https://musubi.futago.dev:443",
 		PreSharedKey:  strPointer("stored-key"),
 	})
 	require.NoError(t, err)
@@ -39,8 +39,8 @@ func TestWouldChange(t *testing.T) {
 		want  bool
 	}{
 		{name: "empty input", input: ConfigInput{}, want: false},
-		{name: "same management URL", input: ConfigInput{ManagementURL: "https://api.netbird.io:443"}, want: false},
-		{name: "management URL without its default port", input: ConfigInput{ManagementURL: "https://api.netbird.io"}, want: false},
+		{name: "same management URL", input: ConfigInput{ManagementURL: "https://musubi.futago.dev:443"}, want: false},
+		{name: "management URL without its default port", input: ConfigInput{ManagementURL: "https://musubi.futago.dev"}, want: false},
 		{name: "different management URL", input: ConfigInput{ManagementURL: "https://other.example:443"}, want: true},
 		{name: "same pre-shared key", input: ConfigInput{PreSharedKey: strPointer("stored-key")}, want: false},
 		{name: "redacted pre-shared key", input: ConfigInput{PreSharedKey: strPointer("**********")}, want: false},
@@ -76,7 +76,7 @@ func TestWouldChangeLeavesTheConfigAlone(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, changed)
 
-	require.Equal(t, "https://api.netbird.io:443", cfg.ManagementURL.String())
+	require.Equal(t, "https://musubi.futago.dev:443", cfg.ManagementURL.String())
 	require.Equal(t, "stored-key", cfg.PreSharedKey)
 	require.Len(t, cfg.IFaceBlackList, blacklist)
 	require.Empty(t, cfg.DNSLabels)
@@ -316,7 +316,7 @@ func TestUpdateConfigProvisionsAMissingIdentity(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "logged-out.json")
 	_, err := UpdateOrCreateConfig(ConfigInput{
 		ConfigPath:    path,
-		ManagementURL: "https://api.netbird.io:443",
+		ManagementURL: "https://musubi.futago.dev:443",
 	})
 	require.NoError(t, err)
 
@@ -357,7 +357,7 @@ func TestWouldChangeIgnoresRestatedCertificatePaths(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "mtls.json")
 	_, err := UpdateOrCreateConfig(ConfigInput{
 		ConfigPath:        path,
-		ManagementURL:     "https://api.netbird.io:443",
+		ManagementURL:     "https://musubi.futago.dev:443",
 		ClientCertPath:    "/etc/netbird/client.crt",
 		ClientCertKeyPath: "/etc/netbird/client.key",
 	})
@@ -398,7 +398,7 @@ func TestReadConfigOrDefaultCarriesNoIdentity(t *testing.T) {
 // CreateInMemoryConfig is the opposite contract: its callers connect with what
 // they get back, so it does carry an identity.
 func TestCreateInMemoryConfigCarriesAnIdentity(t *testing.T) {
-	cfg, err := CreateInMemoryConfig(ConfigInput{ManagementURL: "https://api.netbird.io:443"})
+	cfg, err := CreateInMemoryConfig(ConfigInput{ManagementURL: "https://musubi.futago.dev:443"})
 	require.NoError(t, err)
 
 	require.NotEmpty(t, cfg.PrivateKey)
@@ -497,7 +497,7 @@ func TestWouldChangeIgnoresRestatedDefaultsOfUnsetFields(t *testing.T) {
 			path := filepath.Join(t.TempDir(), "unset.json")
 			_, err := UpdateOrCreateConfig(ConfigInput{
 				ConfigPath:    path,
-				ManagementURL: "https://api.netbird.io:443",
+				ManagementURL: "https://musubi.futago.dev:443",
 			})
 			require.NoError(t, err)
 			unsetOnDisk(t, path, tt.field)
