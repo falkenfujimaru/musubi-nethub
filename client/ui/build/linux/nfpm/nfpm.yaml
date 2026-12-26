@@ -10,9 +10,9 @@ version: "0.0.1"
 section: "default"
 priority: "extra"
 maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>
-description: "NetBird desktop client"
-vendor: "NetBird"
-homepage: "https://wails.io"
+description: "Musubi desktop client"
+vendor: "Futago Dev"
+homepage: "https://musubi.futago.dev"
 license: "MIT"
 release: "1"
 

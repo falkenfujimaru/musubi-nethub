@@ -10,24 +10,24 @@
     <Installer
         Path="netbird-ui"
         Arguments=""
-        InstallLocation="C:\Program Files\NetBird\NetBird">
+        InstallLocation="C:\Program Files\Musubi\Musubi">
     </Installer>
     <PackageInformation
-        PackageName="NetBird"
-        PackageDisplayName="NetBird"
-        PublisherName="CN=NetBird"
-        PublisherDisplayName="NetBird"
+        PackageName="Futago.Musubi"
+        PackageDisplayName="Musubi"
+        PublisherName="CN=Futago Dev"
+        PublisherDisplayName="Futago Dev"
         Version="0.0.1.0"
-        PackageDescription="NetBird desktop client">
+        PackageDescription="Musubi desktop client">
         <Capabilities>
             <Capability Name="runFullTrust" />
             
         </Capabilities>
         <Applications>
             <Application
-                Id="io.netbird.client"
-                Description="NetBird desktop client"
-                DisplayName="NetBird"
+                Id="futago.musubi"
+                Description="Musubi desktop client"
+                DisplayName="Musubi"
                 ExecutableName="netbird-ui"
                 EntryPoint="Windows.FullTrustApplication">
                 
@@ -41,13 +41,13 @@
         </Dependencies>
         <Properties>
             <Framework>false</Framework>
-            <DisplayName>NetBird</DisplayName>
-            <PublisherDisplayName>NetBird</PublisherDisplayName>
-            <Description>NetBird desktop client</Description>
+            <DisplayName>Musubi</DisplayName>
+            <PublisherDisplayName>Futago Dev</PublisherDisplayName>
+            <Description>Musubi desktop client</Description>
             <Logo>Assets\AppIcon.png</Logo>
         </Properties>
     </PackageInformation>
-    <SaveLocation PackagePath="netbird-ui.msix" />
+    <SaveLocation PackagePath="musubi-ui.msix" />
     <PackageIntegrity>
         <CertificatePath></CertificatePath>
     </PackageIntegrity>

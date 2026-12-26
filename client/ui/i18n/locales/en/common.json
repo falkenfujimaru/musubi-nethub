@@ -9,11 +9,11 @@
     },
     "tray.status.daemonUnavailable": {
         "message": "Not running",
-        "description": "Tray status: the background NetBird service (daemon) is not running."
+        "description": "Tray status: the background Musubi service (daemon) is not running."
     },
     "tray.status.daemonAccessDenied": {
         "message": "No access",
-        "description": "Tray status: the NetBird background service is running, but this user account is not allowed to use it. Keep short."
+        "description": "Tray status: the Musubi background service is running, but this user account is not allowed to use it. Keep short."
     },
     "tray.status.error": {
         "message": "Error",
@@ -21,7 +21,7 @@
     },
     "tray.status.connected": {
         "message": "Connected",
-        "description": "Tray status: connected to the NetBird network."
+        "description": "Tray status: connected to the Musubi network."
     },
     "tray.status.connecting": {
         "message": "Connecting",
@@ -73,7 +73,7 @@
     },
     "tray.menu.open": {
         "message": "Open Musubi",
-        "description": "Tray menu item that opens the main NetBird window. Keep short."
+        "description": "Tray menu item that opens the main Musubi window. Keep short."
     },
     "tray.menu.connect": {
         "message": "Connect",
@@ -137,7 +137,7 @@
     },
     "tray.menu.daemonVersion": {
         "message": "Daemon: {version}",
-        "description": "Tray menu row showing the background-service version. 'Daemon' = the background NetBird service. {version} is a version number; keep it."
+        "description": "Tray menu row showing the background-service version. 'Daemon' = the background Musubi service. {version} is a version number; keep it."
     },
     "tray.menu.versionUnknown": {
         "message": "—",
@@ -321,7 +321,7 @@
     },
     "notConnected.description": {
         "message": "Connect to Musubi first to view detailed information about your peers, network resources, and exit nodes.",
-        "description": "Body explaining the user must connect to NetBird first to see peer, resource, and exit-node details."
+        "description": "Body explaining the user must connect to Musubi first to see peer, resource, and exit-node details."
     },
     "connect.status.disconnected": {
         "message": "Disconnected",
@@ -473,7 +473,7 @@
     },
     "profile.dialog.managementHelp": {
         "message": "Use Musubi Mesh or your own server.",
-        "description": "Helper text noting the profile can use NetBird Cloud or a self-hosted server."
+        "description": "Helper text noting the profile can use Musubi Mesh or a self-hosted server."
     },
     "profile.dialog.urlUnreachable": {
         "message": "Couldn't reach this server. Check the URL, or add the profile anyway if you're sure it's correct.",
@@ -733,7 +733,7 @@
     },
     "settings.general.autostart.label": {
         "message": "Launch Musubi UI at Login",
-        "description": "Toggle label: launch the NetBird UI at login."
+        "description": "Toggle label: launch the Musubi UI at login."
     },
     "settings.general.autostart.help": {
         "message": "Start the Musubi interface automatically when you log in. This affects the graphical interface only, not the background service.",
@@ -797,7 +797,7 @@
     },
     "settings.general.management.cloud": {
         "message": "Cloud",
-        "description": "Option label for using NetBird Cloud as the management server."
+        "description": "Option label for using Musubi Mesh as the management server."
     },
     "settings.general.management.selfHosted": {
         "message": "Self-hosted",
@@ -817,7 +817,7 @@
     },
     "settings.general.management.switchCloudTitle": {
         "message": "Switch to Musubi Mesh?",
-        "description": "Confirmation-dialog title for switching to NetBird Cloud."
+        "description": "Confirmation-dialog title for switching to Musubi Mesh."
     },
     "settings.general.management.switchCloudMessage": {
         "message": "This disconnects your self-hosted server.\nYou may need to log in again.",
@@ -1085,7 +1085,7 @@
     },
     "settings.advanced.psk.help": {
         "message": "Optional WireGuard PSK for extra symmetric encryption. Not the same as a Musubi Setup Key. You will only communicate with peers that use the same pre-shared key.",
-        "description": "Helper text for the WireGuard PSK. 'WireGuard', 'PSK', and 'NetBird Setup Key' are product/technical terms — keep them."
+        "description": "Helper text for the WireGuard PSK. 'WireGuard', 'PSK', and 'Musubi Setup Key' are product/technical terms — keep them."
     },
     "settings.troubleshooting.section.title": {
         "message": "Debug bundle",
@@ -1125,7 +1125,7 @@
     },
     "settings.troubleshooting.upload.label": {
         "message": "Upload Bundle to Musubi Servers",
-        "description": "Toggle label: upload the bundle to NetBird servers."
+        "description": "Toggle label: upload the bundle to Musubi servers."
     },
     "settings.troubleshooting.upload.help": {
         "message": "Returns an upload key to share with Musubi support.",
@@ -1141,7 +1141,7 @@
     },
     "settings.troubleshooting.capture.label": {
         "message": "Capture Session",
-        "description": "Toggle label: open a capture session — reconnect NetBird, wait a duration, optionally record packets."
+        "description": "Toggle label: open a capture session — reconnect Musubi, wait a duration, optionally record packets."
     },
     "settings.troubleshooting.capture.help": {
         "message": "Reconnects and waits so you can reproduce the issue.",
@@ -1173,7 +1173,7 @@
     },
     "settings.troubleshooting.progress.description": {
         "message": "Collecting logs, system details, and connection state. This usually takes a moment. You can keep using Musubi or close Settings while it finishes.",
-        "description": "Status text shown while the debug bundle is being collected; reassures the user they can keep using NetBird or close Settings meanwhile."
+        "description": "Status text shown while the debug bundle is being collected; reassures the user they can keep using Musubi or close Settings meanwhile."
     },
     "settings.troubleshooting.cancelling": {
         "message": "Canceling…",
@@ -1189,7 +1189,7 @@
     },
     "settings.troubleshooting.done.uploadedDescription": {
         "message": "Share the upload key below with <docs>Musubi support</docs>. A local copy was also saved on your device.",
-        "description": "Body after upload, telling the user to share the upload key with support. '<docs>…</docs>' wraps the inline link to the NetBird support docs — keep the tags exactly and wrap the phrase that means 'NetBird support'."
+        "description": "Body after upload, telling the user to share the upload key with support. '<docs>…</docs>' wraps the inline link to the Musubi support docs — keep the tags exactly and wrap the phrase that means 'Musubi support'."
     },
     "settings.troubleshooting.done.savedDescription": {
         "message": "Your debug bundle has been saved locally.",
@@ -1217,7 +1217,7 @@
     },
     "settings.troubleshooting.stage.reconnecting": {
         "message": "Reconnecting Musubi…",
-        "description": "Progress stage: reconnecting NetBird. Ends with an ellipsis."
+        "description": "Progress stage: reconnecting Musubi. Ends with an ellipsis."
     },
     "settings.troubleshooting.stage.capturing": {
         "message": "Capturing debug logs",
@@ -1229,7 +1229,7 @@
     },
     "settings.troubleshooting.stage.uploading": {
         "message": "Uploading to Musubi…",
-        "description": "Progress stage: uploading to NetBird. Ends with an ellipsis."
+        "description": "Progress stage: uploading to Musubi. Ends with an ellipsis."
     },
     "settings.troubleshooting.stage.cancelling": {
         "message": "Canceling…",
@@ -1237,7 +1237,7 @@
     },
     "settings.about.client": {
         "message": "Musubi Client v{version}",
-        "description": "About tab: client product name and version. {version} is a version number; keep it. 'NetBird Client' — keep brand."
+        "description": "About tab: client product name and version. {version} is a version number; keep it. 'Musubi Client' — keep brand."
     },
     "settings.about.clientName": {
         "message": "Musubi Client",
@@ -1257,7 +1257,7 @@
     },
     "settings.about.copyright": {
         "message": "© {year} Musubi. All Rights Reserved.",
-        "description": "Copyright line. {year} is the current year; keep it. 'NetBird' — brand."
+        "description": "Copyright line. {year} is the current year; keep it. 'Musubi' — brand."
     },
     "settings.about.links.imprint": {
         "message": "Imprint",
@@ -1329,7 +1329,7 @@
     },
     "update.card.autoCheckInterval": {
         "message": "Musubi checks for updates in the background.",
-        "description": "Note that NetBird checks for updates in the background."
+        "description": "Note that Musubi checks for updates in the background."
     },
     "update.card.changelog": {
         "message": "Changelog",
@@ -1353,7 +1353,7 @@
     },
     "update.overlay.description": {
         "message": "A newer version is available and is being installed. Musubi will restart automatically once the update is finished.",
-        "description": "Install-progress window body explaining NetBird will restart automatically after the update."
+        "description": "Install-progress window body explaining Musubi will restart automatically after the update."
     },
     "update.overlay.error.timeoutTitle": {
         "message": "Update Is Taking Too Long",
@@ -1409,7 +1409,7 @@
     },
     "update.page.outdated": {
         "message": "Your client version is older than the auto-update version set in Management.",
-        "description": "Note that the client is older than the auto-update version set in Management. 'Management' = the NetBird management server / console."
+        "description": "Note that the client is older than the auto-update version set in Management. 'Management' = the Musubi management server / console."
     },
     "update.page.status.running": {
         "message": "Updating",
@@ -1457,7 +1457,7 @@
     },
     "window.title.settings": {
         "message": "Settings",
-        "description": "OS window-chrome title for the Settings window. The app prefixes it with 'NetBird - '."
+        "description": "OS window-chrome title for the Settings window. The app prefixes it with 'Musubi - '."
     },
     "window.title.signIn": {
         "message": "Sign-in",
@@ -1525,7 +1525,7 @@
     },
     "window.title.welcome": {
         "message": "Welcome to Musubi",
-        "description": "OS window-chrome title for the first-launch welcome window. 'NetBird' — brand."
+        "description": "OS window-chrome title for the first-launch welcome window. 'Musubi' — brand."
     },
     "window.title.error": {
         "message": "Error",
@@ -1565,11 +1565,11 @@
     },
     "welcome.management.cloud.title": {
         "message": "Musubi Mesh",
-        "description": "Option title: NetBird Cloud. Brand — do not translate 'NetBird Cloud'."
+        "description": "Option title: Musubi Mesh. Brand — do not translate 'Musubi Mesh'."
     },
     "welcome.management.cloud.description": {
         "message": "Use our hosted service. No setup required.",
-        "description": "Option body for NetBird Cloud (hosted service, no setup required)."
+        "description": "Option body for Musubi Mesh (hosted service, no setup required)."
     },
     "welcome.management.selfHosted.title": {
         "message": "Self-hosted",
@@ -1693,11 +1693,11 @@
     },
     "peers.details.netbirdIp": {
         "message": "Musubi IP",
-        "description": "Peer detail label: NetBird IP address. 'NetBird' — brand; 'IP' — keep acronym."
+        "description": "Peer detail label: Musubi IP address. 'Musubi' — brand; 'IP' — keep acronym."
     },
     "peers.details.netbirdIpv6": {
         "message": "Musubi IPv6",
-        "description": "Peer detail label: NetBird IPv6 address. Keep 'NetBird' and 'IPv6'."
+        "description": "Peer detail label: Musubi IPv6 address. Keep 'Musubi' and 'IPv6'."
     },
     "peers.details.publicKey": {
         "message": "Public key",
@@ -1897,7 +1897,7 @@
     },
     "daemon.unavailable.title": {
         "message": "Musubi Service Is Not Running",
-        "description": "Title of the overlay shown when the NetBird background service isn't running."
+        "description": "Title of the overlay shown when the Musubi background service isn't running."
     },
     "daemon.unavailable.description": {
         "message": "The app will reconnect automatically once the service is running.",
@@ -1909,7 +1909,7 @@
     },
     "daemon.accessDenied.title": {
         "message": "No Access to the Musubi Service",
-        "description": "Title of the overlay shown when the NetBird background service is running but refuses this user account."
+        "description": "Title of the overlay shown when the Musubi background service is running but refuses this user account."
     },
     "daemon.accessDenied.description": {
         "message": "Your administrator has restricted the Musubi service on this device to selected users or groups, and your account is not one of them. Contact your administrator for access.",
@@ -1917,7 +1917,7 @@
     },
     "daemon.outdated.title": {
         "message": "Musubi Client Is Outdated",
-        "description": "Title of the overlay shown when the NetBird client (daemon) is too old to drive this UI."
+        "description": "Title of the overlay shown when the Musubi client (daemon) is too old to drive this UI."
     },
     "daemon.outdated.description": {
         "message": "The new GUI isn't compatible with the older Musubi client. Update your client to use the new application.",
@@ -1945,7 +1945,7 @@
     },
     "error.invalid_setup_key": {
         "message": "The setup key is missing or invalid.",
-        "description": "Error: the setup key is missing or invalid. 'setup key' is a NetBird term."
+        "description": "Error: the setup key is missing or invalid. 'setup key' is a Musubi term."
     },
     "error.permission_denied": {
         "message": "Sign-in was rejected by the server.",
@@ -1953,11 +1953,11 @@
     },
     "error.daemon_unreachable": {
         "message": "The Musubi daemon is not responding. Please check that the service is running.",
-        "description": "Error: the NetBird background service isn't responding. 'daemon' = the background service."
+        "description": "Error: the Musubi background service isn't responding. 'daemon' = the background service."
     },
     "error.daemon_access_denied": {
         "message": "Your account is not allowed to use the Musubi service on this device. Contact your administrator for access.",
-        "description": "Error: the NetBird background service refused this user account because an administrator restricted it to other users or groups."
+        "description": "Error: the Musubi background service refused this user account because an administrator restricted it to other users or groups."
     },
     "error.settings_locked": {
         "message": "Settings cannot be changed on this device: an administrator has locked them.",

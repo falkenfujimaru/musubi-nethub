@@ -8,16 +8,16 @@
     !define INFO_PROJECTNAME "netbird-ui"
 !endif
 !ifndef INFO_COMPANYNAME
-    !define INFO_COMPANYNAME "NetBird"
+    !define INFO_COMPANYNAME "Futago Dev"
 !endif
 !ifndef INFO_PRODUCTNAME
-    !define INFO_PRODUCTNAME "NetBird"
+    !define INFO_PRODUCTNAME "Musubi"
 !endif
 !ifndef INFO_PRODUCTVERSION
     !define INFO_PRODUCTVERSION "0.0.1"
 !endif
 !ifndef INFO_COPYRIGHT
-    !define INFO_COPYRIGHT "NetBird GmbH"
+    !define INFO_COPYRIGHT "Futago Dev"
 !endif
 !ifndef PRODUCT_EXECUTABLE
     !define PRODUCT_EXECUTABLE "${INFO_PROJECTNAME}.exe"

@@ -76,7 +76,7 @@ var guardedFields = []guardedField{
 		// The daemon names this one as `-m <url>` in its own refusals.
 		up: func(value string) string { return "-m " + value },
 	},
-	boolField(FlagAllowServerSSH, "Run the NetBird SSH server.",
+	boolField(FlagAllowServerSSH, "Run the Musubi SSH server.",
 		func(p GuardedSettings) *bool { return p.ServerSSHAllowed },
 		func(req *proto.SetConfigRequest, v *bool) { req.ServerSSHAllowed = v }),
 	boolField(FlagEnableSSHRoot, "Allow SSH sessions to privileged accounts.",
@@ -85,7 +85,7 @@ var guardedFields = []guardedField{
 	boolField(FlagDisableSSHAuth, "Accept SSH sessions without authentication.",
 		func(p GuardedSettings) *bool { return p.DisableSSHAuth },
 		func(req *proto.SetConfigRequest, v *bool) { req.DisableSSHAuth = v }),
-	boolField(FlagAllowServerVNC, "Run the NetBird VNC server.",
+	boolField(FlagAllowServerVNC, "Run the Musubi VNC server.",
 		func(p GuardedSettings) *bool { return p.ServerVNCAllowed },
 		func(req *proto.SetConfigRequest, v *bool) { req.ServerVNCAllowed = v }),
 	boolField(FlagDisableVNCApproval, "Accept VNC sessions without asking the console user.",

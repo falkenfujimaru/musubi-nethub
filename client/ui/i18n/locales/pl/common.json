@@ -1,6 +1,6 @@
 {
     "tray.tooltip": {
-        "message": "NetBird"
+        "message": "Musubi"
     },
     "tray.status.disconnected": {
         "message": "Rozłączono"
@@ -54,7 +54,7 @@
         "message": "{count} dni"
     },
     "tray.menu.open": {
-        "message": "Otwórz NetBird"
+        "message": "Otwórz Musubi"
     },
     "tray.menu.connect": {
         "message": "Połącz"
@@ -108,19 +108,19 @@
         "message": "—"
     },
     "tray.menu.quit": {
-        "message": "Zakończ NetBird"
+        "message": "Zakończ Musubi"
     },
     "notify.daemonOutdated.title": {
-        "message": "Usługa NetBird jest nieaktualna"
+        "message": "Usługa Musubi jest nieaktualna"
     },
     "notify.daemonOutdated.body": {
-        "message": "Zaktualizuj usługę NetBird, aby korzystać z tej aplikacji."
+        "message": "Zaktualizuj usługę Musubi, aby korzystać z tej aplikacji."
     },
     "notify.update.title": {
-        "message": "Dostępna jest aktualizacja NetBird"
+        "message": "Dostępna jest aktualizacja Musubi"
     },
     "notify.update.body": {
-        "message": "Dostępna jest wersja NetBird {version}."
+        "message": "Dostępna jest wersja Musubi {version}."
     },
     "notify.update.enforcedSuffix": {
         "message": " Administrator wymaga tej aktualizacji."
@@ -141,19 +141,19 @@
         "message": "Nie udało się zaktualizować węzła wyjściowego {name}"
     },
     "notify.sessionExpired.title": {
-        "message": "Sesja NetBird wygasła"
+        "message": "Sesja Musubi wygasła"
     },
     "notify.sessionExpired.body": {
-        "message": "Twoja sesja NetBird wygasła. Zaloguj się ponownie."
+        "message": "Twoja sesja Musubi wygasła. Zaloguj się ponownie."
     },
     "notify.sessionWarning.title": {
         "message": "Sesja wkrótce wygaśnie"
     },
     "notify.sessionWarning.body": {
-        "message": "Twoja sesja NetBird wygaśnie za {remaining}. Kliknij „Przedłuż teraz”, aby ją odnowić."
+        "message": "Twoja sesja Musubi wygaśnie za {remaining}. Kliknij „Przedłuż teraz”, aby ją odnowić."
     },
     "notify.sessionWarning.bodyGeneric": {
-        "message": "Twoja sesja NetBird wkrótce wygaśnie. Kliknij „Przedłuż teraz”, aby ją odnowić."
+        "message": "Twoja sesja Musubi wkrótce wygaśnie. Kliknij „Przedłuż teraz”, aby ją odnowić."
     },
     "notify.sessionWarning.extend": {
         "message": "Przedłuż teraz"
@@ -162,10 +162,10 @@
         "message": "Odrzuć"
     },
     "notify.sessionWarning.failed": {
-        "message": "Nie udało się przedłużyć sesji NetBird"
+        "message": "Nie udało się przedłużyć sesji Musubi"
     },
     "notify.sessionWarning.successTitle": {
-        "message": "Przedłużono sesję NetBird"
+        "message": "Przedłużono sesję Musubi"
     },
     "notify.sessionWarning.successBody": {
         "message": "Twoja sesja została odświeżona."
@@ -177,10 +177,10 @@
         "message": "Serwer przesłał nieprawidłowy termin wygaśnięcia sesji. Zaloguj się ponownie."
     },
     "notify.mdm.policyApplied.title": {
-        "message": "Zaktualizowano ustawienia NetBird"
+        "message": "Zaktualizowano ustawienia Musubi"
     },
     "notify.mdm.policyApplied.body": {
-        "message": "Konfiguracja NetBird została zaktualizowana przez zasady IT Twojej organizacji."
+        "message": "Konfiguracja Musubi została zaktualizowana przez zasady IT Twojej organizacji."
     },
     "common.cancel": {
         "message": "Anuluj"
@@ -228,7 +228,7 @@
         "message": "Wczytywanie…"
     },
     "common.netbird": {
-        "message": "NetBird"
+        "message": "Musubi"
     },
     "common.noResults.title": {
         "message": "Nie znaleziono wyników"
@@ -240,7 +240,7 @@
         "message": "Rozłączono"
     },
     "notConnected.description": {
-        "message": "Najpierw połącz się z NetBird, aby wyświetlić szczegółowe informacje o urządzeniach, zasobach sieciowych i węzłach wyjściowych."
+        "message": "Najpierw połącz się z Musubi, aby wyświetlić szczegółowe informacje o urządzeniach, zasobach sieciowych i węzłach wyjściowych."
     },
     "connect.status.disconnected": {
         "message": "Rozłączono"
@@ -354,7 +354,7 @@
         "message": "Wprowadź nazwę profilu, np. praca lub dom"
     },
     "profile.dialog.managementHelp": {
-        "message": "Użyj NetBird Cloud lub własnego serwera."
+        "message": "Użyj Musubi Mesh lub własnego serwera."
     },
     "profile.dialog.urlUnreachable": {
         "message": "Nie udało się połączyć z tym serwerem. Sprawdź adres URL lub dodaj profil mimo to, jeśli masz pewność, że jest poprawny."
@@ -378,7 +378,7 @@
         "message": "Przełącz profil"
     },
     "connect.toggle.label": {
-        "message": "Przełącz stan połączenia NetBird"
+        "message": "Przełącz stan połączenia Musubi"
     },
     "connect.localIp.label": {
         "message": "Lokalne adresy IP"
@@ -474,7 +474,7 @@
         "message": "Profile"
     },
     "settings.profiles.intro": {
-        "message": "Korzystaj równolegle z oddzielnych tożsamości NetBird, na przykład konta służbowego i prywatnego lub różnych serwerów zarządzających. Poniżej możesz dodawać, wyrejestrowywać i usuwać profile."
+        "message": "Korzystaj równolegle z oddzielnych tożsamości Musubi, na przykład konta służbowego i prywatnego lub różnych serwerów zarządzających. Poniżej możesz dodawać, wyrejestrowywać i usuwać profile."
     },
     "settings.profiles.addProfile": {
         "message": "Dodaj profil"
@@ -486,7 +486,7 @@
         "message": "Brak profili"
     },
     "settings.profiles.emptyDescription": {
-        "message": "Utwórz profil, aby połączyć się z serwerem zarządzającym NetBird."
+        "message": "Utwórz profil, aby połączyć się z serwerem zarządzającym Musubi."
     },
     "settings.error.loadTitle": {
         "message": "Wczytanie ustawień nie powiodło się"
@@ -546,10 +546,10 @@
         "message": "Wyświetlaj powiadomienia na pulpicie o aktualizacjach i zdarzeniach połączenia."
     },
     "settings.general.autostart.label": {
-        "message": "Uruchamiaj interfejs NetBird po zalogowaniu"
+        "message": "Uruchamiaj interfejs Musubi po zalogowaniu"
     },
     "settings.general.autostart.help": {
-        "message": "Automatycznie uruchamiaj interfejs NetBird po zalogowaniu. Dotyczy to tylko interfejsu graficznego, a nie usługi działającej w tle."
+        "message": "Automatycznie uruchamiaj interfejs Musubi po zalogowaniu. Dotyczy to tylko interfejsu graficznego, a nie usługi działającej w tle."
     },
     "settings.general.autostart.errorTitle": {
         "message": "Zmiana autostartu nie powiodła się"
@@ -558,13 +558,13 @@
         "message": "Utrzymuj połączenie po zamknięciu"
     },
     "settings.general.keepConnectedOnQuit.help": {
-        "message": "Połączenie pozostaje aktywne w tle po zamknięciu NetBird. Zostanie zakończone dopiero po ręcznym rozłączeniu."
+        "message": "Połączenie pozostaje aktywne w tle po zamknięciu Musubi. Zostanie zakończone dopiero po ręcznym rozłączeniu."
     },
     "settings.general.language.label": {
         "message": "Język interfejsu"
     },
     "settings.general.language.help": {
-        "message": "Wybierz język interfejsu NetBird."
+        "message": "Wybierz język interfejsu Musubi."
     },
     "settings.general.language.search": {
         "message": "Szukaj języka…"
@@ -591,7 +591,7 @@
         "message": "Serwer zarządzający"
     },
     "settings.general.management.help": {
-        "message": "Połącz się z NetBird Cloud lub własnym serwerem zarządzającym. Zmiana spowoduje ponowne połączenie klienta."
+        "message": "Połącz się z Musubi Mesh lub własnym serwerem zarządzającym. Zmiana spowoduje ponowne połączenie klienta."
     },
     "settings.general.management.cloud": {
         "message": "Chmura"
@@ -609,7 +609,7 @@
         "message": "Nie udało się połączyć z tym serwerem. Sprawdź adres URL lub zapisz mimo to, jeśli masz pewność, że jest poprawny."
     },
     "settings.general.management.switchCloudTitle": {
-        "message": "Przełączyć na NetBird Cloud?"
+        "message": "Przełączyć na Musubi Mesh?"
     },
     "settings.general.management.switchCloudMessage": {
         "message": "Spowoduje to rozłączenie własnego serwera.\nMoże być konieczne ponowne zalogowanie."
@@ -633,7 +633,7 @@
         "message": "Włącz DNS"
     },
     "settings.network.dns.help": {
-        "message": "Stosuj ustawienia DNS zarządzane przez NetBird w systemowym mechanizmie rozpoznawania nazw."
+        "message": "Stosuj ustawienia DNS zarządzane przez Musubi w systemowym mechanizmie rozpoznawania nazw."
     },
     "settings.network.clientRoutes.label": {
         "message": "Włącz trasy klienckie"
@@ -651,7 +651,7 @@
         "message": "Włącz IPv6"
     },
     "settings.network.ipv6.help": {
-        "message": "Używaj adresacji IPv6 w sieci nakładkowej NetBird."
+        "message": "Używaj adresacji IPv6 w sieci nakładkowej Musubi."
     },
     "settings.security.section.firewall": {
         "message": "Zapora sieciowa"
@@ -699,7 +699,7 @@
         "message": "Włącz serwer SSH"
     },
     "settings.ssh.server.help": {
-        "message": "Uruchom serwer SSH NetBird na tym hoście, aby inne urządzenia mogły się z nim łączyć."
+        "message": "Uruchom serwer SSH Musubi na tym hoście, aby inne urządzenia mogły się z nim łączyć."
     },
     "settings.ssh.root.label": {
         "message": "Zezwalaj na logowanie jako root"
@@ -774,7 +774,7 @@
         "message": "Klucz współdzielony"
     },
     "settings.advanced.psk.help": {
-        "message": "Opcjonalny PSK WireGuard zapewniający dodatkowe szyfrowanie symetryczne. Nie jest tym samym co NetBird Setup Key. Komunikacja będzie możliwa tylko z urządzeniami używającymi tego samego klucza współdzielonego."
+        "message": "Opcjonalny PSK WireGuard zapewniający dodatkowe szyfrowanie symetryczne. Nie jest tym samym co Musubi Setup Key. Komunikacja będzie możliwa tylko z urządzeniami używającymi tego samego klucza współdzielonego."
     },
     "settings.troubleshooting.section.title": {
         "message": "Pakiet diagnostyczny"
@@ -804,10 +804,10 @@
         "message": "Dołącz system operacyjny, jądro, interfejsy sieciowe i tablice routingu."
     },
     "settings.troubleshooting.upload.label": {
-        "message": "Prześlij pakiet na serwery NetBird"
+        "message": "Prześlij pakiet na serwery Musubi"
     },
     "settings.troubleshooting.upload.help": {
-        "message": "Zwraca klucz przesyłania do udostępnienia pomocy technicznej NetBird."
+        "message": "Zwraca klucz przesyłania do udostępnienia pomocy technicznej Musubi."
     },
     "settings.troubleshooting.trace.label": {
         "message": "Włącz dzienniki TRACE"
@@ -840,7 +840,7 @@
         "message": "Utwórz pakiet"
     },
     "settings.troubleshooting.progress.description": {
-        "message": "Trwa zbieranie dzienników, danych systemowych i stanu połączenia. Zwykle zajmuje to chwilę. W tym czasie możesz nadal korzystać z NetBird lub zamknąć Ustawienia."
+        "message": "Trwa zbieranie dzienników, danych systemowych i stanu połączenia. Zwykle zajmuje to chwilę. W tym czasie możesz nadal korzystać z Musubi lub zamknąć Ustawienia."
     },
     "settings.troubleshooting.cancelling": {
         "message": "Anulowanie…"
@@ -852,7 +852,7 @@
         "message": "Zapisano pakiet"
     },
     "settings.troubleshooting.done.uploadedDescription": {
-        "message": "Udostępnij poniższy klucz przesyłania zespołowi <docs>pomocy technicznej NetBird</docs>. Lokalna kopia została również zapisana na Twoim urządzeniu."
+        "message": "Udostępnij poniższy klucz przesyłania zespołowi <docs>pomocy technicznej Musubi</docs>. Lokalna kopia została również zapisana na Twoim urządzeniu."
     },
     "settings.troubleshooting.done.savedDescription": {
         "message": "Pakiet diagnostyczny został zapisany lokalnie."
@@ -873,7 +873,7 @@
         "message": "Przesyłanie nie powiodło się. Pakiet nadal jest zapisany lokalnie."
     },
     "settings.troubleshooting.stage.reconnecting": {
-        "message": "Ponowne łączenie z NetBird…"
+        "message": "Ponowne łączenie z Musubi…"
     },
     "settings.troubleshooting.stage.capturing": {
         "message": "Przechwytywanie dzienników diagnostycznych"
@@ -882,16 +882,16 @@
         "message": "Tworzenie pakietu diagnostycznego…"
     },
     "settings.troubleshooting.stage.uploading": {
-        "message": "Przesyłanie do NetBird…"
+        "message": "Przesyłanie do Musubi…"
     },
     "settings.troubleshooting.stage.cancelling": {
         "message": "Anulowanie…"
     },
     "settings.about.client": {
-        "message": "NetBird Client v{version}"
+        "message": "Musubi Client v{version}"
     },
     "settings.about.clientName": {
-        "message": "NetBird Client"
+        "message": "Musubi Client"
     },
     "settings.about.development": {
         "message": "[Wersja rozwojowa]"
@@ -903,7 +903,7 @@
         "message": "GUI"
     },
     "settings.about.copyright": {
-        "message": "© {year} NetBird. Wszelkie prawa zastrzeżone."
+        "message": "© {year} Musubi. Wszelkie prawa zastrzeżone."
     },
     "settings.about.links.imprint": {
         "message": "Nota prawna"
@@ -933,7 +933,7 @@
         "message": "Opinie"
     },
     "update.banner.message": {
-        "message": "NetBird {version} jest gotowy do instalacji."
+        "message": "Musubi {version} jest gotowy do instalacji."
     },
     "update.banner.later": {
         "message": "Później"
@@ -957,7 +957,7 @@
         "message": "Pobierz"
     },
     "update.card.autoCheckInterval": {
-        "message": "NetBird sprawdza aktualizacje w tle."
+        "message": "Musubi sprawdza aktualizacje w tle."
     },
     "update.card.changelog": {
         "message": "Lista zmian"
@@ -969,13 +969,13 @@
         "message": "Dostępna aktualizacja"
     },
     "update.overlay.updatingVersion": {
-        "message": "Aktualizowanie NetBird do v{version}"
+        "message": "Aktualizowanie Musubi do v{version}"
     },
     "update.overlay.updating": {
-        "message": "Aktualizowanie NetBird"
+        "message": "Aktualizowanie Musubi"
     },
     "update.overlay.description": {
-        "message": "Dostępna jest nowsza wersja i trwa jej instalowanie. Po zakończeniu aktualizacji NetBird automatycznie uruchomi się ponownie."
+        "message": "Dostępna jest nowsza wersja i trwa jej instalowanie. Po zakończeniu aktualizacji Musubi automatycznie uruchomi się ponownie."
     },
     "update.overlay.error.timeoutTitle": {
         "message": "Aktualizacja trwa zbyt długo"
@@ -1065,22 +1065,22 @@
         "message": "Aktualizowanie"
     },
     "window.title.welcome": {
-        "message": "Witamy w NetBird"
+        "message": "Witamy w Musubi"
     },
     "window.title.error": {
         "message": "Błąd"
     },
     "welcome.title": {
-        "message": "Znajdź NetBird w zasobniku systemowym"
+        "message": "Znajdź Musubi w zasobniku systemowym"
     },
     "welcome.titleMac": {
-        "message": "Znajdź NetBird na pasku menu"
+        "message": "Znajdź Musubi na pasku menu"
     },
     "welcome.description": {
-        "message": "NetBird działa w zasobniku systemowym. Kliknij ikonę, aby się połączyć, przełączyć profil lub otworzyć ustawienia."
+        "message": "Musubi działa w zasobniku systemowym. Kliknij ikonę, aby się połączyć, przełączyć profil lub otworzyć ustawienia."
     },
     "welcome.descriptionMac": {
-        "message": "NetBird działa na pasku menu. Kliknij ikonę, aby się połączyć, przełączyć profil lub otworzyć ustawienia."
+        "message": "Musubi działa na pasku menu. Kliknij ikonę, aby się połączyć, przełączyć profil lub otworzyć ustawienia."
     },
     "welcome.continue": {
         "message": "Dalej"
@@ -1089,13 +1089,13 @@
         "message": "Wstecz"
     },
     "welcome.management.title": {
-        "message": "Skonfiguruj NetBird"
+        "message": "Skonfiguruj Musubi"
     },
     "welcome.management.description": {
-        "message": "Kliknij „Dalej”, aby rozpocząć, lub wybierz „Własny serwer”, jeśli masz własny serwer NetBird."
+        "message": "Kliknij „Dalej”, aby rozpocząć, lub wybierz „Własny serwer”, jeśli masz własny serwer Musubi."
     },
     "welcome.management.cloud.title": {
-        "message": "NetBird Cloud"
+        "message": "Musubi Mesh"
     },
     "welcome.management.cloud.description": {
         "message": "Skorzystaj z naszej usługi w chmurze. Konfiguracja nie jest wymagana."
@@ -1191,10 +1191,10 @@
         "message": "Domena"
     },
     "peers.details.netbirdIp": {
-        "message": "IP NetBird"
+        "message": "IP Musubi"
     },
     "peers.details.netbirdIpv6": {
-        "message": "IPv6 NetBird"
+        "message": "IPv6 Musubi"
     },
     "peers.details.publicKey": {
         "message": "Klucz publiczny"
@@ -1329,7 +1329,7 @@
         "message": "Rozłącz"
     },
     "daemon.unavailable.title": {
-        "message": "Usługa NetBird nie działa"
+        "message": "Usługa Musubi nie działa"
     },
     "daemon.unavailable.description": {
         "message": "Aplikacja połączy się automatycznie po uruchomieniu usługi."
@@ -1338,16 +1338,16 @@
         "message": "Dokumentacja"
     },
     "daemon.accessDenied.title": {
-        "message": "Brak dostępu do usługi NetBird"
+        "message": "Brak dostępu do usługi Musubi"
     },
     "daemon.accessDenied.description": {
-        "message": "Administrator ograniczył usługę NetBird na tym urządzeniu do wybranych użytkowników lub grup, a Twoje konto do nich nie należy. Skontaktuj się z administratorem, aby uzyskać dostęp."
+        "message": "Administrator ograniczył usługę Musubi na tym urządzeniu do wybranych użytkowników lub grup, a Twoje konto do nich nie należy. Skontaktuj się z administratorem, aby uzyskać dostęp."
     },
     "daemon.outdated.title": {
-        "message": "Klient NetBird jest nieaktualny"
+        "message": "Klient Musubi jest nieaktualny"
     },
     "daemon.outdated.description": {
-        "message": "Nowy interfejs GUI nie jest zgodny ze starszym klientem NetBird. Zaktualizuj klienta, aby korzystać z nowej aplikacji."
+        "message": "Nowy interfejs GUI nie jest zgodny ze starszym klientem Musubi. Zaktualizuj klienta, aby korzystać z nowej aplikacji."
     },
     "daemon.outdated.download": {
         "message": "Pobierz najnowszą wersję"
@@ -1365,16 +1365,16 @@
         "message": "Twoja sesja wygasła. Zaloguj się ponownie."
     },
     "error.invalid_setup_key": {
-        "message": "Brakuje NetBird Setup Key lub jest on nieprawidłowy."
+        "message": "Brakuje Musubi Setup Key lub jest on nieprawidłowy."
     },
     "error.permission_denied": {
         "message": "Serwer odrzucił logowanie."
     },
     "error.daemon_unreachable": {
-        "message": "Demon NetBird nie odpowiada. Sprawdź, czy usługa działa."
+        "message": "Demon Musubi nie odpowiada. Sprawdź, czy usługa działa."
     },
     "error.daemon_access_denied": {
-        "message": "Twoje konto nie ma uprawnień do korzystania z usługi NetBird na tym urządzeniu. Skontaktuj się z administratorem, aby uzyskać dostęp."
+        "message": "Twoje konto nie ma uprawnień do korzystania z usługi Musubi na tym urządzeniu. Skontaktuj się z administratorem, aby uzyskać dostęp."
     },
     "error.settings_locked": {
         "message": "Nie można zmienić ustawień na tym urządzeniu: administrator zablokował je."
@@ -1386,7 +1386,7 @@
         "message": "Operacja się nie powiodła."
     },
     "error.elevation_unavailable": {
-        "message": "NetBird nie może poprosić systemu o uprawnienia wymagane do wprowadzenia tej zmiany. Zamiast tego uruchom:"
+        "message": "Musubi nie może poprosić systemu o uprawnienia wymagane do wprowadzenia tej zmiany. Zamiast tego uruchom:"
     },
     "error.elevation_failed": {
         "message": "Nie udało się zastosować zmiany z podwyższonymi uprawnieniami. Zamiast tego uruchom:"

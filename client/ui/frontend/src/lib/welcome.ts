@@ -1,25 +1,25 @@
 const ART = `
-    _   __     __  ____  _          __   ______          __    __  __
-   / | / /__  / /_/ __ )(_)________/ /  / ____/___ ___  / /_  / / / /
-  /  |/ / _ \\/ __/ __  / / ___/ __  /  / / __/ __ \`__ \\/ __ \\/ /_/ /
- / /|  /  __/ /_/ /_/ / / /  / /_/ /  / /_/ / / / / / / /_/ / __  /
-/_/ |_/\\___/\\__/_____/_/_/   \\__,_/   \\____/_/ /_/ /_/_.___/_/ /_/
+    __  __                 _     _
+   |  \\/  |_   _ ___ _   _ | |__ (_)
+   | |\\/| | | | / __| | | || '_ \\| |
+   | |  | | |_| \\__ \\ |_| || |_) | |
+   |_|  |_|\\__,_|___/\\__,_||_.__/|_|
 `;
 
 export function welcome() {
     const message = `%c${ART}%c
-NetBird — The Only Secure Access Platform You'll Ever Need.
+Musubi — Sovereign WireGuard Mesh Network
+Self-hosted on Futago: https://musubi.futago.dev
 
-WEBSITE:      https://netbird.io/
-WE'RE HIRING: https://netbird.io/careers
-OPEN SOURCE:  https://github.com/netbirdio/netbird
+Source:  https://github.com/falkenfujimaru/musubi-nethub
+Console: https://musubi.futago.dev
 `;
 
-    // Intentional NetBird ASCII banner in the devtools console.
+    // Intentional Musubi ASCII banner in the devtools console.
     // eslint-disable-next-line no-console
     console.log(
         message,
-        "color: #f68330; font-family: monospace; font-weight: normal; line-height: 1;",
-        "color: #f5f5f5; font-family: monospace; font-weight: normal; line-height: 1.4;",
+        "color: #e60036; font-family: monospace; font-weight: normal; line-height: 1;",
+        "color: #5b6377; font-family: monospace; font-weight: normal; line-height: 1.4;",
     );
 }
