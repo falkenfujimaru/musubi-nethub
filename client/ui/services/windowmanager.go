@@ -73,8 +73,8 @@ const (
 // (bg-nb-gray DEFAULT) in globals.css so opaque native pixels and the webview
 // paint the same surface; keep the three in sync.
 var (
-	windowBackgroundDark  = application.NewRGB(24, 26, 29)    // dark nb-gray DEFAULT
-	windowBackgroundLight = application.NewRGB(243, 243, 243) // light nb-gray DEFAULT
+	windowBackgroundDark  = application.NewRGB(11, 12, 18)    // Shinobi Obsidian #0B0C12
+	windowBackgroundLight = application.NewRGB(244, 245, 249) // Shinobi Light Alabaster #F4F5F9
 )
 
 // Appearance is one view of the theme state: the preference and the appearance
@@ -100,7 +100,7 @@ var storedAppearance atomic.Value // Appearance
 var resolveAppearance atomic.Value // func() Appearance
 
 func init() {
-	storedAppearance.Store(Appearance{Pref: preferences.DefaultTheme, Dark: true})
+	storedAppearance.Store(Appearance{Pref: preferences.DefaultTheme, Dark: false})
 }
 
 func setAppearance(pref preferences.Theme, dark bool) {
@@ -137,15 +137,15 @@ const WindowHeight = 660
 
 // Wails reads CustomTheme colours as 0x00BBGGRR (RGB byte order reversed).
 var microsoftWindowsDarkTheme = &application.WindowTheme{
-	BorderColour:    u32ptr(0x00211E1C), // #1C1E21 nb-gray-940
-	TitleBarColour:  u32ptr(0x00211E1C),
-	TitleTextColour: u32ptr(0x00E9E7E4), // #E4E7E9 nb-gray-100
+	BorderColour:    u32ptr(0x00120C0B), // #0B0C12 Shinobi Obsidian
+	TitleBarColour:  u32ptr(0x00120C0B),
+	TitleTextColour: u32ptr(0x00FCF7F5), // #F5F7FC Obsidian Primary Ink
 }
 
 var microsoftWindowsLightTheme = &application.WindowTheme{
-	BorderColour:    u32ptr(0x00F3F3F3), // #F3F3F3 light nb-gray DEFAULT
-	TitleBarColour:  u32ptr(0x00F3F3F3),
-	TitleTextColour: u32ptr(0x00212121), // #212121 light nb-gray-100
+	BorderColour:    u32ptr(0x00F9F5F4), // #F4F5F9 Shinobi Light Alabaster
+	TitleBarColour:  u32ptr(0x00F9F5F4),
+	TitleTextColour: u32ptr(0x00120C0B), // #0B0C12 Obsidian Ink
 }
 
 // MicrosoftWindowsAppearanceOptions is the shared Windows chrome (Mica +

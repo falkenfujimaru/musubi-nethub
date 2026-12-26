@@ -203,3 +203,37 @@ func TestUpdateConnector_AllowsSameTypeUpdate(t *testing.T) {
 	require.NoError(t, json.Unmarshal(conn.Config, &m))
 	assert.Equal(t, "https://login.microsoftonline.com/new/v2.0", m["issuer"])
 }
+
+func TestCreateConnector_GoogleAndGitHub(t *testing.T) {
+	ctx := context.Background()
+	p, cleanup := newTestProvider(t)
+	defer cleanup()
+
+	for _, tc := range []struct {
+		id   string
+		name string
+		typ  string
+	}{
+		{id: "google-primary", name: "Google", typ: "google"},
+		{id: "github-primary", name: "GitHub", typ: "github"},
+	} {
+		t.Run(tc.typ, func(t *testing.T) {
+			created, err := p.CreateConnector(ctx, &ConnectorConfig{
+				ID:           tc.id,
+				Name:         tc.name,
+				Type:         tc.typ,
+				ClientID:     tc.typ + "-client-id",
+				ClientSecret: tc.typ + "-client-secret",
+				RedirectURI:  "https://musubi.futago.dev/oauth2/callback",
+			})
+			require.NoError(t, err)
+			assert.Equal(t, tc.id, created.ID)
+
+			conn, err := p.GetConnector(ctx, tc.id)
+			require.NoError(t, err)
+			assert.Equal(t, tc.typ, conn.Type)
+			assert.Equal(t, tc.name, conn.Name)
+			assert.Equal(t, tc.typ+"-client-id", conn.ClientID)
+		})
+	}
+}

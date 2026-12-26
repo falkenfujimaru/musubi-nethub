@@ -1,32 +1,101 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NetBird</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>ムスビ Musubi</title>
     <style>
-      html, body { background: #181A1D; }
-      html:not(.dark), html:not(.dark) body { background: #F3F3F3; }
+      html, body { margin: 0; background: #F4F5F9; color: #0B0C12; }
+      html.dark, html.dark body { background: #0B0C12; color: #F5F7FC; }
+      #ms-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px;
+        user-select: none;
+        background: radial-gradient(ellipse 68% 58% at 50% 48%, #0C0E1A 0%, #06070E 52%, #030308 100%);
+        color: #ECE8EA;
+        font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #ms-preloader.is-done {
+        opacity: 0;
+        transform: scale(1.015);
+        pointer-events: none;
+      }
+      .ms-sp-top {
+        position: absolute;
+        inset: 16px 20px auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font: 600 9px/1 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(161, 150, 155, 0.8);
+      }
+      .ms-sp-ver { display: inline-flex; align-items: center; gap: 6px; color: rgba(255, 0, 60, 0.9); }
+      .ms-sp-pip { width: 5px; height: 5px; border-radius: 999px; background: #FF003C; box-shadow: 0 0 8px rgba(255, 0, 60, 0.85); }
+      .ms-sp-state { color: rgba(0, 229, 255, 0.88); }
+      .ms-sp-lockup { display: inline-flex; align-items: center; gap: 12px; }
+      .ms-sp-bar { width: 4px; height: 42px; border-radius: 999px; background: #FF003C; box-shadow: 0 0 18px rgba(255, 0, 60, 0.9); }
+      .ms-sp-jp { font: 900 40px/1 "Noto Sans JP", sans-serif; letter-spacing: 0.12em; color: #FF003C; text-shadow: 0 0 24px rgba(255, 0, 60, 0.45); }
+      .ms-sp-latin-row { display: flex; align-items: center; gap: 8px; }
+      .ms-sp-line { width: 20px; height: 1px; background: rgba(255, 255, 255, 0.16); }
+      .ms-sp-latin { font: 700 12px/1 "Space Grotesk", sans-serif; letter-spacing: 0.4em; color: rgba(247, 242, 244, 0.9); }
+      .ms-sp-tag { margin: 0; font: 600 9px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.3em; color: rgba(255, 0, 60, 0.82); }
+      .ms-sp-rail { position: relative; width: min(80vw, 260px); height: 2px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.08); }
+      .ms-sp-fill { position: absolute; inset: 0; border-radius: 999px; background: linear-gradient(90deg, #FF003C 0%, #FF4D79 55%, #00E5FF 100%); transform-origin: left; animation: ms-rail 1.2s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+      @keyframes ms-rail { 0% { transform: scaleX(0.18); opacity: 0.72; } 60% { transform: scaleX(0.92); opacity: 1; } 100% { transform: scaleX(1); opacity: 0.86; } }
+      @media (prefers-reduced-motion: reduce) {
+        #ms-preloader { transition: opacity 100ms linear; transform: none; }
+        #ms-preloader.is-done { transform: none; }
+        .ms-sp-fill { animation: none; transform: scaleX(1); }
+      }
     </style>
     <script>
-      // Pre-paint theme guard: apply the last-known theme before first render
-      // to avoid a flash of the wrong theme. ThemeContext keeps the mirror
-      // fresh from the persisted preference and the Go-reported OS appearance.
+      // Pre-paint theme guard: defaults to Shinobi Light unless Dark or System Dark is stored.
       (function () {
         try {
-          var pref = localStorage.getItem("nb-theme-pref") || "system";
+          var pref = localStorage.getItem("musubi-theme-pref") || localStorage.getItem("nb-theme-pref") || "light";
           var dark;
           if (pref === "dark") dark = true;
           else if (pref === "light") dark = false;
           else dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.classList.toggle("dark", dark);
         } catch (e) {
-          /* keep the default dark class */
+          document.documentElement.classList.remove("dark");
         }
       })();
     </script>
   </head>
   <body>
+    <div id="ms-preloader" role="status" aria-live="polite" aria-label="Starting Musubi">
+      <div class="ms-sp-top">
+        <span class="ms-sp-ver"><span class="ms-sp-pip"></span>MUSUBI</span>
+        <span class="ms-sp-state">BOOTING</span>
+      </div>
+      <div class="ms-sp-lockup">
+        <span class="ms-sp-bar" aria-hidden="true"></span>
+        <span lang="ja" class="ms-sp-jp">ムスビ</span>
+      </div>
+      <div class="ms-sp-latin-row">
+        <span class="ms-sp-line"></span>
+        <span class="ms-sp-latin">MUSUBI</span>
+        <span class="ms-sp-line"></span>
+      </div>
+      <p class="ms-sp-tag">MESH NETWORK</p>
+      <div class="ms-sp-rail"><span class="ms-sp-fill"></span></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/app.tsx"></script>
   </body>

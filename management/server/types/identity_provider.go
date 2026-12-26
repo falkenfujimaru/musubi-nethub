@@ -30,6 +30,8 @@ const (
 	IdentityProviderTypeEntra IdentityProviderType = "entra"
 	// IdentityProviderTypeGoogle is the Google identity provider
 	IdentityProviderTypeGoogle IdentityProviderType = "google"
+	// IdentityProviderTypeGitHub is the GitHub identity provider
+	IdentityProviderTypeGitHub IdentityProviderType = "github"
 	// IdentityProviderTypeOkta is the Okta identity provider
 	IdentityProviderTypeOkta IdentityProviderType = "okta"
 	// IdentityProviderTypePocketID is the PocketID identity provider
@@ -123,7 +125,7 @@ func (idp *IdentityProvider) Validate() error {
 func (t IdentityProviderType) IsValid() bool {
 	switch t {
 	case IdentityProviderTypeOIDC, IdentityProviderTypeZitadel, IdentityProviderTypeEntra,
-		IdentityProviderTypeGoogle, IdentityProviderTypeOkta, IdentityProviderTypePocketID,
+		IdentityProviderTypeGoogle, IdentityProviderTypeGitHub, IdentityProviderTypeOkta, IdentityProviderTypePocketID,
 		IdentityProviderTypeMicrosoft, IdentityProviderTypeAuthentik, IdentityProviderTypeKeycloak,
 		IdentityProviderTypeADFS:
 		return true
@@ -133,5 +135,5 @@ func (t IdentityProviderType) IsValid() bool {
 
 // HasBuiltInIssuer returns true for types that don't require an issuer URL
 func (t IdentityProviderType) HasBuiltInIssuer() bool {
-	return t == IdentityProviderTypeGoogle || t == IdentityProviderTypeMicrosoft
+	return t == IdentityProviderTypeGoogle || t == IdentityProviderTypeGitHub || t == IdentityProviderTypeMicrosoft
 }

@@ -1,30 +1,36 @@
 {{ template "header.html" . }}
 
 <div class="nb-card">
-    <h1 class="nb-heading">Two-factor authentication</h1>
+    <div class="ms-prism" aria-hidden="true"></div>
+    <div class="ms-kicker">
+        <span class="ms-kicker-dot" aria-hidden="true"></span>
+        <span>ムスビ · FUTA 2FA GATE</span>
+    </div>
+    <h1 class="nb-heading">Two-Factor Check</h1>
     {{ if not (eq .QRCode "") }}
-    <p class="nb-subheading">Scan the QR code below using your authenticator app, then enter the code.</p>
-    <div style="text-align: center; margin: 1em 0;">
-        <img src="data:image/png;base64,{{ .QRCode }}" alt="QR code" width="200" height="200"/>
+    <p class="nb-subheading">Scan this QR in Futa Authenticator (or your TOTP app), then drop the 6-digit code.</p>
+    <div style="text-align:center;margin:16px 0;padding:12px;background:#f4f5f9;border-radius:10px;border:1px solid rgba(11,12,18,0.1)">
+        <img src="data:image/png;base64,{{ .QRCode }}" alt="TOTP QR code" width="188" height="188" style="display:block;margin:0 auto;border-radius:6px"/>
     </div>
     {{ else }}
-    <p class="nb-subheading">Enter the code from your authenticator app.</p>
+    <p class="nb-subheading">Drop the 6-digit rotating code from your Futa 2FA vault.</p>
     {{ end }}
 
     <form method="post" action="{{ .PostURL }}">
         {{ if .Invalid }}
         <div class="nb-error">
-            Invalid code. Please try again.
+            Invalid 6-digit code. Try the next rotation.
         </div>
         {{ end }}
 
         <div class="nb-form-group">
-            <label class="nb-label" for="totp">One-time code</label>
+            <label class="nb-label" for="totp">6-Digit TOTP Code</label>
             <input
                 type="text"
                 id="totp"
                 name="totp"
                 class="nb-input"
+                style="font-family:'JetBrains Mono',monospace;letter-spacing:0.28em;text-align:center;font-size:18px;font-weight:700"
                 inputmode="numeric"
                 pattern="[0-9]*"
                 maxlength="6"
@@ -36,7 +42,7 @@
         </div>
 
         <button type="submit" id="submit-login" class="nb-btn">
-            Verify
+            Verify &amp; Enter &rarr;
         </button>
     </form>
 </div>

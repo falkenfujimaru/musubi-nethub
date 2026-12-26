@@ -1,23 +1,29 @@
 {{ template "header.html" . }}
 
 <div class="nb-card">
-    <h1 class="nb-heading">Device Login</h1>
-    <p class="nb-subheading">Enter the code shown on your device</p>
+    <div class="ms-prism" aria-hidden="true"></div>
+    <div class="ms-kicker">
+        <span class="ms-kicker-dot" aria-hidden="true"></span>
+        <span>ムスビ · NODE PAIRING</span>
+    </div>
+    <h1 class="nb-heading">Bind Device to Mesh</h1>
+    <p class="nb-subheading">Enter the pairing code displayed on your CLI, desktop, or mobile node.</p>
 
     <form method="post" action="{{ .PostURL }}">
         {{ if .Invalid }}
         <div class="nb-error">
-            Invalid user code.
+            Invalid pairing code. Check your node terminal and try again.
         </div>
         {{ end }}
 
         <div class="nb-form-group">
-            <label class="nb-label" for="user_code">Device Code</label>
+            <label class="nb-label" for="user_code">Device Pairing Code</label>
             <input
                 type="text"
                 id="user_code"
                 name="user_code"
                 class="nb-input"
+                style="font-family:'JetBrains Mono',monospace;letter-spacing:0.18em;text-align:center;font-weight:700"
                 placeholder="XXXX-XXXX"
                 {{ if .UserCode }}value="{{ .UserCode }}"{{ end }}
                 required
@@ -26,7 +32,7 @@
         </div>
 
         <button type="submit" class="nb-btn">
-            Continue
+            Authorize Node &rarr;
         </button>
     </form>
 </div>

@@ -288,8 +288,8 @@ func newApplication(onSecondInstance func()) *application.App {
 		// installer pre-populates with the toast activator CLSID; otherwise
 		// toasts show under a different identity and the MSI's CustomActivator
 		// value is orphaned.
-		Name:        "NetBird",
-		Description: "NetBird desktop client",
+		Name:        "Musubi",
+		Description: "ムスビ Musubi sovereign mesh desktop client",
 		Icon:        appIcon,
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -299,7 +299,7 @@ func newApplication(onSecondInstance func()) *application.App {
 			ActivationPolicy: application.ActivationPolicyAccessory,
 		},
 		Linux: application.LinuxOptions{
-			ProgramName:                   "netbird",
+			ProgramName:                   "musubi",
 			DisableQuitOnLastWindowClosed: true,
 		},
 		Windows: application.WindowsOptions{
@@ -307,7 +307,7 @@ func newApplication(onSecondInstance func()) *application.App {
 			DisableQuitOnLastWindowClosed: true,
 		},
 		SingleInstance: &application.SingleInstanceOptions{
-			UniqueID: "io.netbird.ui",
+			UniqueID: "futago.musubi.ui",
 			OnSecondInstanceLaunch: func(_ application.SecondInstanceData) {
 				onSecondInstance()
 			},
@@ -370,7 +370,7 @@ func newMainWindow(app *application.App, prefStore *preferences.Store, wm *servi
 	appearance := services.CurrentAppearance()
 	window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Name:   "main",
-		Title:  "NetBird",
+		Title:  "ムスビ Musubi",
 		Width:  initialWidth,
 		Height: services.WindowHeight,
 		// Center on first show; minimal WMs (fluxbox, the XEmbed tray path)

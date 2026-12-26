@@ -17,7 +17,7 @@ type ConnectorConfig struct {
 	ID string
 	// Name is a human-readable name for the connector
 	Name string
-	// Type is the connector type (oidc, google, microsoft)
+	// Type is the connector type (oidc, google, github, microsoft)
 	Type string
 	// Issuer is the OIDC issuer URL (for OIDC-based connectors)
 	Issuer string
@@ -190,6 +190,9 @@ func (p *Provider) buildStorageConnector(cfg *ConnectorConfig) (storage.Connecto
 	case "google":
 		dexType = "google"
 		configData, err = buildOAuth2ConnectorConfig(cfg, redirectURI)
+	case "github":
+		dexType = "github"
+		configData, err = buildOAuth2ConnectorConfig(cfg, redirectURI)
 	case "microsoft":
 		dexType = "microsoft"
 		configData, err = buildOAuth2ConnectorConfig(cfg, redirectURI)
@@ -246,7 +249,7 @@ func buildOIDCConnectorConfig(cfg *ConnectorConfig, redirectURI string) ([]byte,
 	return encodeConnectorConfig(oidcConfig)
 }
 
-// buildOAuth2ConnectorConfig creates config for OAuth2 connectors (google, microsoft)
+// buildOAuth2ConnectorConfig creates config for OAuth2 connectors (google, github, microsoft)
 func buildOAuth2ConnectorConfig(cfg *ConnectorConfig, redirectURI string) ([]byte, error) {
 	return encodeConnectorConfig(map[string]interface{}{
 		"clientID":     cfg.ClientID,

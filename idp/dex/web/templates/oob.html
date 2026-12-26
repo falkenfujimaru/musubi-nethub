@@ -1,19 +1,16 @@
 {{ template "header.html" . }}
 
-<div class="nb-card">
-    <div style="text-align:center;margin-bottom:24px">
-        <svg height="48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" fill="none" r="45" stroke="#5cb85c" stroke-width="3"/>
-            <path d="M30 50 L45 65 L70 35" fill="none" stroke="#5cb85c" stroke-width="5"/>
+<div class="nb-card" style="text-align:center">
+    <div class="ms-prism" aria-hidden="true"></div>
+    <div style="margin-bottom:18px">
+        <svg height="52" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" fill="rgba(16,185,129,0.1)" r="44" stroke="#10b981" stroke-width="3.5"/>
+            <path d="M30 52 L44 66 L72 36" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
     </div>
-    <h1 class="nb-heading">Login Successful</h1>
-    <p class="nb-subheading">
-        Copy this code back to your application:
-    </p>
-    <div style="background-color:rgba(63,68,75,.5);border-radius:8px;padding:16px;text-align:center;font-family:monospace;font-size:16px;color:#f68330;margin-top:16px">
-        {{ .Code }}
-    </div>
+    <h1 class="nb-heading">Session Verified</h1>
+    <p class="nb-subheading">Copy this verification token back into your Musubi CLI:</p>
+    <div class="ms-code-box">{{ .Code }}</div>
 </div>
 
 {{ template "footer.html" . }}

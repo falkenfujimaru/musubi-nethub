@@ -61,7 +61,7 @@ const (
 )
 
 // DefaultTheme applies when no file exists or its theme is empty/unknown.
-const DefaultTheme = ThemeSystem
+const DefaultTheme = ThemeLight
 
 var ErrUnsupportedTheme = errors.New("unsupported theme")
 

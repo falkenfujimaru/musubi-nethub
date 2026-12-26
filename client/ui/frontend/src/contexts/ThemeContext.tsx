@@ -14,7 +14,8 @@ import { type Theme as ThemePref, type UIPreferences } from "@bindings/preferenc
 
 export type ThemePreference = "system" | "light" | "dark";
 
-const PREF_KEY = "nb-theme-pref";
+const PREF_KEY = "musubi-theme-pref";
+const LEGACY_PREF_KEY = "nb-theme-pref";
 const SYSTEM_KEY = "nb-system-dark";
 
 const isPreference = (v: unknown): v is ThemePreference =>
@@ -41,12 +42,13 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     const [theme, setThemeState] = useState<ThemePreference>(() => {
         try {
-            const mirrored = localStorage.getItem(PREF_KEY);
+            const mirrored =
+                localStorage.getItem(PREF_KEY) ?? localStorage.getItem(LEGACY_PREF_KEY);
             if (isPreference(mirrored)) return mirrored;
         } catch {
             /* fall through */
         }
-        return "system";
+        return "light";
     });
     const [systemDark, setSystemDark] = useState<boolean>(initialSystemDark);
     const themeRef = useRef(theme);
@@ -95,6 +97,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         document.documentElement.classList.toggle("dark", resolvedDark);
         try {
             localStorage.setItem(PREF_KEY, theme);
+            localStorage.setItem(LEGACY_PREF_KEY, theme);
             localStorage.setItem(SYSTEM_KEY, String(systemDark));
         } catch {
             /* mirror is best-effort */

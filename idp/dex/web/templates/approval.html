@@ -1,23 +1,28 @@
 {{ template "header.html" . }}
 
 <div class="nb-card">
-    <h1 class="nb-heading">Grant Access</h1>
-    <p class="nb-subheading">{{ .Client }} wants to access your account</p>
+    <div class="ms-prism" aria-hidden="true"></div>
+    <div class="ms-kicker">
+        <span class="ms-kicker-dot" aria-hidden="true"></span>
+        <span>ムスビ · CONSENT GATE</span>
+    </div>
+    <h1 class="nb-heading">Grant Mesh Access</h1>
+    <p class="nb-subheading"><strong>{{ .Client }}</strong> requests identity authorization on your Musubi mesh.</p>
 
     <form method="post">
         <input type="hidden" name="req" value="{{ .ReqID }}"/>
         <input type="hidden" name="approval" value="approve"/>
         <button type="submit" class="nb-btn">
-            Allow Access
+            Approve Session &rarr;
         </button>
     </form>
 
-    <div class="nb-divider"></div>
+    <div class="nb-divider"><span>or</span></div>
 
     <form method="post">
         <input type="hidden" name="req" value="{{ .ReqID }}"/>
         <input type="hidden" name="approval" value="rejected"/>
-        <button type="submit" class="nb-btn-connector" style="margin-bottom:0">
+        <button type="submit" class="nb-btn-connector" style="margin-bottom:0;justify-content:center">
             Deny Access
         </button>
     </form>

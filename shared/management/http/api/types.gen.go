@@ -630,6 +630,7 @@ func (e GroupMinimumIssued) Valid() bool {
 const (
 	IdentityProviderTypeAdfs      IdentityProviderType = "adfs"
 	IdentityProviderTypeEntra     IdentityProviderType = "entra"
+	IdentityProviderTypeGithub    IdentityProviderType = "github"
 	IdentityProviderTypeGoogle    IdentityProviderType = "google"
 	IdentityProviderTypeMicrosoft IdentityProviderType = "microsoft"
 	IdentityProviderTypeOidc      IdentityProviderType = "oidc"
@@ -644,6 +645,8 @@ func (e IdentityProviderType) Valid() bool {
 	case IdentityProviderTypeAdfs:
 		return true
 	case IdentityProviderTypeEntra:
+		return true
+	case IdentityProviderTypeGithub:
 		return true
 	case IdentityProviderTypeGoogle:
 		return true

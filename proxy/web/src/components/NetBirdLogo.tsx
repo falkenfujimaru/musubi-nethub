@@ -1,6 +1,7 @@
 import { cn } from "@/utils/helpers";
-import netbirdFull from "@/assets/netbird-full.svg";
-import netbirdMark from "@/assets/netbird.svg";
+import musubiFullDark from "@/assets/musubi-full.svg";
+import musubiFullLight from "@/assets/musubi-full-light.svg";
+import musubiMark from "@/assets/musubi.svg";
 
 type Props = {
   size?: "small" | "default" | "large";
@@ -9,7 +10,7 @@ type Props = {
 
 const sizes = {
   small: {
-    desktop: 14,
+    desktop: 18,
     mobile: 20,
   },
   default: {
@@ -17,7 +18,7 @@ const sizes = {
     mobile: 30,
   },
   large: {
-    desktop: 24,
+    desktop: 26,
     mobile: 40,
   },
 };
@@ -26,18 +27,25 @@ export const NetBirdLogo = ({ size = "default", mobile = true }: Props) => {
   return (
     <>
       <img
-        src={netbirdFull}
+        src={musubiFullLight}
         height={sizes[size].desktop}
         style={{ height: sizes[size].desktop }}
-        alt="NetBird Logo"
-        className={cn(mobile && "hidden md:block", "group-hover:opacity-80 transition-all")}
+        alt="Musubi Logo"
+        className={cn(mobile && "hidden md:block", "block dark:hidden group-hover:opacity-80 transition-all")}
+      />
+      <img
+        src={musubiFullDark}
+        height={sizes[size].desktop}
+        style={{ height: sizes[size].desktop }}
+        alt="Musubi Logo"
+        className={cn(mobile && "hidden md:block", "hidden dark:block group-hover:opacity-80 transition-all")}
       />
       {mobile && (
         <img
-          src={netbirdMark}
+          src={musubiMark}
           width={sizes[size].mobile}
           style={{ width: sizes[size].mobile }}
-          alt="NetBird Logo"
+          alt="Musubi Logo"
           className={cn(mobile && "md:hidden ml-4")}
         />
       )}

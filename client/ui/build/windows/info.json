@@ -5,11 +5,11 @@
 	"info": {
 		"0000": {
 			"ProductVersion": "0.0.1",
-			"CompanyName": "NetBird",
-			"FileDescription": "NetBird desktop client",
-			"LegalCopyright": "NetBird GmbH",
-			"ProductName": "NetBird",
-			"Comments": "This is a comment"
+			"CompanyName": "Futago Dev",
+			"FileDescription": "ムスビ Musubi sovereign mesh desktop client",
+			"LegalCopyright": "Futago Dev",
+			"ProductName": "Musubi",
+			"Comments": "Sovereign WireGuard Mesh Client"
 		}
 	}
 }

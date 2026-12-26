@@ -1,12 +1,17 @@
 {{ template "header.html" . }}
 
-<div class="nb-card">
-    <h1 class="nb-heading">Logged Out</h1>
-    <p class="nb-subheading">You have been successfully logged out.</p>
+<div class="nb-card" style="text-align:center">
+    <div class="ms-prism" aria-hidden="true"></div>
+    <div class="ms-kicker" style="justify-content:center">
+        <span class="ms-kicker-dot" aria-hidden="true"></span>
+        <span>SESSION CLOSED</span>
+    </div>
+    <h1 class="nb-heading">Jacked Out</h1>
+    <p class="nb-subheading">Your Musubi operator session has been cleanly terminated.</p>
 
     {{ if .BackURL }}
     <div class="nb-back-link">
-        <a href="{{ .BackURL }}" class="nb-link">&larr; Back to Application</a>
+        <a href="{{ .BackURL }}" class="nb-btn">&larr; Back to Musubi</a>
     </div>
     {{ end }}
 </div>

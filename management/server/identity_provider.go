@@ -295,6 +295,8 @@ func generateIdentityProviderID(idpType types.IdentityProviderType) string {
 		return "entra-" + id
 	case types.IdentityProviderTypeGoogle:
 		return "google-" + id
+	case types.IdentityProviderTypeGitHub:
+		return "github-" + id
 	case types.IdentityProviderTypePocketID:
 		return "pocketid-" + id
 	case types.IdentityProviderTypeMicrosoft:

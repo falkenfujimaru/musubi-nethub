@@ -5,12 +5,12 @@ version: '3'
 
 # This information is used to generate the build assets.
 info:
-  companyName: "NetBird GmbH" # The name of the company
-  productName: "NetBird" # The name of the application
-  productIdentifier: "io.netbird.client" # The unique product identifier
-  description: "NetBird desktop client" # The application description
-  copyright: "NetBird GmbH" # Copyright text
-  comments: "Some Product Comments" # Comments
+  companyName: "Futago Dev" # The name of the company
+  productName: "Musubi" # The name of the application
+  productIdentifier: "futago.musubi" # The unique product identifier
+  description: "ムスビ Musubi sovereign mesh desktop client" # The application description
+  copyright: "Futago Dev" # Copyright text
+  comments: "Sovereign WireGuard Mesh Client" # Comments
   version: "0.0.1" # The application version
   # cfBundleIconName: "appicon" # The macOS icon name in Assets.car icon bundles (optional)
   #                               # Should match the name of your .icon file without the extension

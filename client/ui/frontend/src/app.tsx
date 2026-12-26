@@ -72,4 +72,12 @@ Promise.all([
             </ThemeProvider>
         </React.StrictMode>,
     );
+
+    const preloader = document.getElementById("ms-preloader");
+    if (preloader) {
+        requestAnimationFrame(() => {
+            preloader.classList.add("is-done");
+            window.setTimeout(() => preloader.remove(), 360);
+        });
+    }
 });

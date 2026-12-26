@@ -16,3 +16,11 @@ createRoot(document.getElementById('root')!).render(
     )}
   </StrictMode>,
 )
+
+const preloader = document.getElementById('ms-preloader')
+if (preloader) {
+  requestAnimationFrame(() => {
+    preloader.classList.add('is-done')
+    setTimeout(() => preloader.remove(), 400)
+  })
+}

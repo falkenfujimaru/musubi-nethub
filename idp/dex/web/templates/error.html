@@ -1,14 +1,15 @@
 {{ template "header.html" . }}
 
-<div class="nb-card">
-    <div style="text-align:center;margin-bottom:24px">
-        <svg height="48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" fill="none" r="45" stroke="#f87171" stroke-width="3"/>
-            <path d="M30 30 L70 70 M30 70 L70 30" fill="none" stroke="#f87171" stroke-width="3"/>
+<div class="nb-card" style="text-align:center">
+    <div class="ms-prism" aria-hidden="true"></div>
+    <div style="margin-bottom:18px">
+        <svg height="52" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" fill="rgba(230,0,54,0.08)" r="44" stroke="#e60036" stroke-width="3.5"/>
+            <path d="M33 33 L67 67 M33 67 L67 33" fill="none" stroke="#e60036" stroke-width="5" stroke-linecap="round"/>
         </svg>
     </div>
     <h1 class="nb-heading">{{ .ErrType }}</h1>
-    <div class="nb-error">
+    <div class="nb-error" style="margin-bottom:0">
         {{ .ErrMsg }}
     </div>
 </div>
