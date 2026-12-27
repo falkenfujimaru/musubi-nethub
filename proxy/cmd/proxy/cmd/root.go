@@ -97,9 +97,9 @@ var (
 )
 
 var rootCmd = &cobra.Command{
-	Use:          "proxy",
-	Short:        "NetBird reverse proxy server",
-	Long:         "NetBird reverse proxy server for proxying traffic to NetBird networks.",
+	Use:          "musubi-proxy",
+	Short:        "Musubi reverse proxy server",
+	Long:         "Musubi reverse proxy server for proxying traffic to Musubi networks.",
 	Version:      Version,
 	SilenceUsage: true,
 	RunE:         runServer,

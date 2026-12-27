@@ -29,7 +29,7 @@ import (
 )
 
 const (
-	userAgent = "netbird-proxy"
+	userAgent = "musubi-proxy"
 
 	accountDoesNotExist = "urn:ietf:params:acme:error:accountDoesNotExist"
 
