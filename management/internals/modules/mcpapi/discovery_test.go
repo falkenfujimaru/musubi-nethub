@@ -53,7 +53,7 @@ type embeddedProvider struct {
 	idp.OAuthConfigProvider
 }
 
-func (embeddedProvider) GetCLIClientID() string           { return "netbird-cli" }
+func (embeddedProvider) GetCLIClientID() string           { return "musubi-cli" }
 func (embeddedProvider) GetAuthorizationEndpoint() string { return "https://mgmt.test/oauth2/auth" }
 func (embeddedProvider) GetTokenEndpoint() string         { return "https://mgmt.test/oauth2/token" }
 func (embeddedProvider) GetDefaultScopes() string         { return "openid profile email groups" }
@@ -62,8 +62,8 @@ func TestFlowFromConfigPrefersEmbeddedIdP(t *testing.T) {
 	flow := FlowFromConfig(testPKCEConfig(), embeddedProvider{})
 	require.NotNil(t, flow)
 	assert.Equal(t, FlowConfig{
-		ClientID:              "netbird-cli",
-		Audience:              "netbird-cli",
+		ClientID:              "musubi-cli",
+		Audience:              "musubi-cli",
 		AuthorizationEndpoint: "https://mgmt.test/oauth2/auth",
 		TokenEndpoint:         "https://mgmt.test/oauth2/token",
 		Scope:                 "openid profile email groups",

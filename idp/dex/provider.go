@@ -451,14 +451,14 @@ func (p *Provider) Stop(ctx context.Context) error {
 func (p *Provider) EnsureDefaultClients(ctx context.Context, dashboardURIs, cliURIs []string) error {
 	clients := []storage.Client{
 		{
-			ID:           "netbird-dashboard",
-			Name:         "NetBird Dashboard",
+			ID:           "musubi-dashboard",
+			Name:         "Musubi Dashboard",
 			RedirectURIs: dashboardURIs,
 			Public:       true,
 		},
 		{
-			ID:           "netbird-cli",
-			Name:         "NetBird CLI",
+			ID:           "musubi-cli",
+			Name:         "Musubi CLI",
 			RedirectURIs: cliURIs,
 			Public:       true,
 		},

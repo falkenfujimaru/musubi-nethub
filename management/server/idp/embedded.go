@@ -21,8 +21,8 @@ import (
 )
 
 const (
-	StaticClientDashboard      = "netbird-dashboard"
-	StaticClientCLI            = "netbird-cli"
+	StaticClientDashboard      = "musubi-dashboard"
+	StaticClientCLI            = "musubi-cli"
 	DefaultTOTPAuthenticatorID = "default-totp"
 	LocalConnectorID           = dex.LocalConnectorID
 
@@ -200,14 +200,14 @@ func (c *EmbeddedIdPConfig) ToYAMLConfig() (*dex.YAMLConfig, error) {
 		StaticClients: []storage.Client{
 			{
 				ID:                     StaticClientDashboard,
-				Name:                   "NetBird Dashboard",
+				Name:                   "Musubi Dashboard",
 				Public:                 true,
 				RedirectURIs:           redirectURIs,
 				PostLogoutRedirectURIs: sanitizePostLogoutRedirectURIs(dashboardPostLogoutRedirectURIs),
 			},
 			{
 				ID:           StaticClientCLI,
-				Name:         "NetBird CLI",
+				Name:         "Musubi CLI",
 				Public:       true,
 				RedirectURIs: redirectURIs,
 			},

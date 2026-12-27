@@ -456,8 +456,8 @@ func printPostMigrationInstructions(cfg *migrationConfig) {
 	log.Info("Next steps:")
 	log.Info("1. Make sure the following environment variables are set for your dashboard server:")
 	log.Infof(`
-AUTH_AUDIENCE=netbird-dashboard
-AUTH_CLIENT_ID=netbird-dashboard
+AUTH_AUDIENCE=musubi-dashboard
+AUTH_CLIENT_ID=musubi-dashboard
 AUTH_AUTHORITY=%s
 AUTH_SUPPORTED_SCOPES=openid profile email groups
 AUTH_REDIRECT_URI=/nb-auth

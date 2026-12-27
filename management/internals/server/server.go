@@ -278,7 +278,7 @@ func (s *BaseServer) start(ctx context.Context) (err error) {
 	s.update = version.NewUpdateAndStart("nb/management")
 	s.update.SetDaemonVersion(version.NetbirdVersion())
 	s.update.SetOnUpdateListener(func() {
-		log.WithContext(ctx).Infof("your management version, \"%s\", is outdated, a new management version is available. Learn more here: https://github.com/netbirdio/netbird/releases", version.NetbirdVersion())
+		log.WithContext(ctx).Infof("your Musubi management version, \"%s\", is outdated; check your deployment for updates", version.NetbirdVersion())
 	})
 	s.startDomainCleanup(srvCtx)
 
