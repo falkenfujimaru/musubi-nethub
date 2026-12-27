@@ -230,6 +230,15 @@ func (s *Server) ConnectStream(stream proto.SignalExchange_ConnectStreamServer) 
 
 	log.Debugf("peer connected [%s] [streamID %d] [authenticated: %t]", p.Id, p.StreamID, p.Authenticated)
 
+	if answer != nil {
+		// Prime the stream with one heartbeat so intermediaries that hold
+		// response headers until the first DATA frame still release the
+		// registration header.
+		if err := p.Send(heartbeatMessage(p.Id)); err != nil {
+			return err
+		}
+	}
+
 	stopHeartbeat := s.startAlignedHeartbeat(stream.Context(), p, answer)
 	defer stopHeartbeat()
 

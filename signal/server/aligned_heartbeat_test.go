@@ -133,6 +133,38 @@ func TestStartAlignedHeartbeat(t *testing.T) {
 	})
 }
 
+// A client with an aligned heartbeat answer gets one immediate server
+// heartbeat right after registration, so intermediaries that hold response
+// headers until the first DATA frame still release the registration header.
+func TestConnectStreamPrimesAlignedStreamWithHeartbeat(t *testing.T) {
+	s, err := NewServer(context.Background(), otel.Meter(""))
+	require.NoError(t, err)
+
+	alignedKey := testPeerKey(t)
+	alignedMD := metadata.Pairs(
+		proto.HeaderId, alignedKey,
+		alignedhb.MetadataKey, alignedhb.MetadataValue(60*time.Second),
+	)
+	aligned, _, cancelAligned := connectPeer(t, s, alignedMD)
+	defer cancelAligned()
+
+	require.Eventually(t, func() bool {
+		msgs, _ := aligned.sent()
+		return len(msgs) == 1
+	}, time.Second, 10*time.Millisecond, "the aligned stream is primed after the header")
+	msgs, _ := aligned.sent()
+	assert.NotNil(t, msgs[0].GetServerHeartbeat())
+	assert.Empty(t, msgs[0].GetKey())
+	assert.Empty(t, msgs[0].GetBody())
+	assert.Equal(t, alignedKey, msgs[0].GetRemoteKey())
+
+	stock, _, cancelStock := connectPeer(t, s, metadata.Pairs(proto.HeaderId, testPeerKey(t)))
+	defer cancelStock()
+	time.Sleep(50 * time.Millisecond)
+	stockMsgs, _ := stock.sent()
+	assert.Empty(t, stockMsgs, "a stock stream is not primed with a server heartbeat")
+}
+
 // A peer-forged server heartbeat never reaches the victim, neither on the
 // local path nor through the dispatcher, and the sender's message is not
 // changed.
