@@ -140,8 +140,8 @@ Default behavior:
 Combined server change required:
 
 - `combined/cmd/config.go` currently overwrites `management.dnsDomain` with the
-  exposed host. It must honor an explicit `management.dnsDomain` value before falling
-  back to the exposed host.
+  exposed host. Expose `server.dnsDomain` in the YAML config, map it onto
+  `management.dnsDomain`, and fall back to the exposed host only when it is unset.
 
 ### 3.4 TLS
 
@@ -278,7 +278,8 @@ Required hardening:
 
 ### Phase 1 - Internal and private naming
 
-- Patch combined configuration to honor explicit `management.dnsDomain`.
+- Patch combined configuration to honor explicit `server.dnsDomain` when mapping
+  onto `management.dnsDomain`.
 - Set `dnsDomain: musubi.internal`.
 - Run internal and private proxy clusters with `NB_PROXY_PRIVATE=true`.
 - Implement private exposure binding and split-horizon resolution for
