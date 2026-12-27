@@ -63,6 +63,7 @@ type ServerConfig struct {
 
 	// Simplified config fields (used when relay/signal/management sections are omitted)
 	ExposedAddress string `yaml:"exposedAddress"` // Public address with protocol (e.g., "https://example.com:443")
+	DnsDomain      string `yaml:"dnsDomain"`      // Private peer DNS domain; defaults to the exposed address host
 	StunPorts      []int  `yaml:"stunPorts"`      // STUN ports (empty to disable local STUN)
 	AuthSecret     string `yaml:"authSecret"`     // Shared secret for relay authentication
 	DataDir        string `yaml:"dataDir"`        // Data directory for all services
@@ -397,7 +398,11 @@ func (c *CombinedConfig) applyManagementDefaults(exposedHost string) {
 	if c.Management.DataDir == "" || c.Management.DataDir == "/var/lib/netbird/" {
 		c.Management.DataDir = c.Server.DataDir
 	}
-	c.Management.DnsDomain = exposedHost
+	if c.Server.DnsDomain != "" {
+		c.Management.DnsDomain = c.Server.DnsDomain
+	} else {
+		c.Management.DnsDomain = exposedHost
+	}
 	c.Management.DisableAnonymousMetrics = c.Server.DisableAnonymousMetrics
 	c.Management.DisableGeoliteUpdate = c.Server.DisableGeoliteUpdate
 	// Copy auth config from server if management auth issuer is not set

@@ -1215,3 +1215,18 @@ metricsPort = 9191
 	assert.ErrorContains(t, err, "cannot unmarshal !!seq into cmd.CombinedConfig",
 		"Legacy yaml.v3 rejected the TOML table header '[server]' as a sequence at the document root")
 }
+
+func TestLoadConfigHonorsExplicitManagementDNSDomain(t *testing.T) {
+	clearCombinedConfigEnvironment(t)
+	cfg, err := LoadConfig(writeCombinedConfig(t, "config.yaml",
+		legacyCombinedServerFile+"  dnsDomain: musubi.internal\n"))
+	require.NoError(t, err)
+	assert.Equal(t, "musubi.internal", cfg.Management.DnsDomain)
+}
+
+func TestLoadConfigDefaultsManagementDNSDomainToExposedHost(t *testing.T) {
+	clearCombinedConfigEnvironment(t)
+	cfg, err := LoadConfig(writeCombinedConfig(t, "config.yaml", legacyCombinedServerFile))
+	require.NoError(t, err)
+	assert.Equal(t, "netbird.example.com", cfg.Management.DnsDomain)
+}
