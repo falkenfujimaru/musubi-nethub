@@ -168,6 +168,14 @@ Wildcard certificates should be preferred over per-hostname certificates for ran
 ephemeral labels to avoid leaking service names and creation times through Certificate
 Transparency logs.
 
+Current deployment note: the available Cloudflare tokens on the futago host only carry
+DNS permissions, so `*.musubi.futago.dev` and `*.zeno.futago.dev` currently use
+DNS-only A records to the futago origin with a Let's Encrypt DNS-01 wildcard
+certificate served by nginx (which proxies to Caddy/refusal and the public proxy).
+The exact control plane `musubi.futago.dev` remains behind Cloudflare Tunnel. This
+fallback exposes the origin IP and should be replaced by Cloudflare Tunnel with edge
+wildcard certificates if a token with SSL/ACM permissions becomes available.
+
 ### 3.5 Refusal landing page
 
 The refusal page is a single Musubi-rendered page (for example served by Caddy or a
