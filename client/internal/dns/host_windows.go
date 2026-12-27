@@ -21,7 +21,6 @@ import (
 	nberrors "github.com/netbirdio/netbird/client/errors"
 	"github.com/netbirdio/netbird/client/iface/device"
 	"github.com/netbirdio/netbird/client/internal/statemanager"
-	"github.com/netbirdio/netbird/client/internal/winregistry"
 )
 
 var (
@@ -456,9 +455,13 @@ func (r *registryConfigurator) configureDNSPolicy(policyPath string, domains []s
 		return fmt.Errorf("remove existing dns policy: %w", err)
 	}
 
-	regKey, _, err := winregistry.CreateVolatileKey(registry.LOCAL_MACHINE, policyPath, registry.SET_VALUE)
+	// The rule has to live in a persistent key: the DNS client does not pick up
+	// volatile DnsPolicyConfig entries, so a rule written that way is listed by
+	// Get-DnsClientNrptRule but never applied to real queries. Stale rules are
+	// removed by restoreHostDNS on disconnect.
+	regKey, _, err := registry.CreateKey(registry.LOCAL_MACHINE, policyPath, registry.SET_VALUE)
 	if err != nil {
-		return fmt.Errorf("create volatile registry key HKEY_LOCAL_MACHINE\\%s: %w", policyPath, err)
+		return fmt.Errorf("create registry key HKEY_LOCAL_MACHINE\\%s: %w", policyPath, err)
 	}
 	defer closer(regKey)
 
@@ -606,8 +609,8 @@ func (r *registryConfigurator) restoreHostDNS() error {
 // the registry, the only authoritative record of what was written. Cleanup must
 // not depend on a rule count: the in-memory one is scoped to a single
 // registryConfigurator and the persisted one is deleted on every clean
-// disconnect, and a rule left behind keeps resolving names over an interface
-// that is gone, until reboot discards the volatile key.
+// disconnect, while a rule left behind by an unclean shutdown keeps resolving
+// names over an interface that is gone until the next start restores DNS.
 func (r *registryConfigurator) removeDNSMatchPolicies() error {
 	var merr *multierror.Error
 

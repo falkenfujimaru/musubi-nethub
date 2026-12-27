@@ -22,7 +22,7 @@ import (
 
 var serviceCmd = &cobra.Command{
 	Use:   "service",
-	Short: "Manage the NetBird daemon service",
+	Short: "Manage the Musubi daemon service",
 }
 
 const defaultJSONSocket = "unix:///var/run/netbird-http.sock"
@@ -84,9 +84,9 @@ type program struct {
 }
 
 func init() {
-	defaultServiceName := "netbird"
+	defaultServiceName := "musubi"
 	if runtime.GOOS == "windows" {
-		defaultServiceName = "Netbird"
+		defaultServiceName = "Musubi"
 	}
 
 	serviceCmd.AddCommand(runCmd, startCmd, stopCmd, restartCmd, svcStatusCmd, installCmd, uninstallCmd, reconfigureCmd, resetParamsCmd)
@@ -94,7 +94,7 @@ func init() {
 	addDaemonFlags(installCmd)
 	addDaemonFlags(reconfigureCmd)
 
-	serviceCmd.PersistentFlags().StringVarP(&serviceName, "service", "s", defaultServiceName, "Netbird system service name")
+	serviceCmd.PersistentFlags().StringVarP(&serviceName, "service", "s", defaultServiceName, "Musubi system service name")
 	serviceEnvDesc := `Sets extra environment variables for the service. ` +
 		`You can specify a comma-separated list of KEY=VALUE pairs. ` +
 		`New keys are merged with previously saved env vars; existing keys are overwritten. ` +
@@ -122,10 +122,10 @@ func addDaemonFlags(cmd *cobra.Command) {
 	cmd.Flags().BoolVar(&profilesDisabled, "disable-profiles", false, "Disables profiles feature. If enabled, the client will not be able to change or edit any profile. To persist this setting, use: netbird service install --disable-profiles")
 	cmd.Flags().BoolVar(&updateSettingsDisabled, "disable-update-settings", false, "Disables update settings feature. If enabled, the client will not be able to change or edit any settings. To persist this setting, use: netbird service install --disable-update-settings")
 	cmd.Flags().BoolVar(&updateNotificationsDisabled, "disable-update-notifications", false, "Hides new version notifications. If enabled, the client does not announce new versions, so the UI shows no update indicator or notification. To persist this setting, use: netbird service install --disable-update-notifications")
-	cmd.Flags().BoolVar(&captureEnabled, "enable-capture", false, "Enables packet capture via 'netbird debug capture'. To persist, use: netbird service install --enable-capture")
-	cmd.Flags().BoolVar(&networksDisabled, "disable-networks", false, "Disables network selection. If enabled, the client will not allow listing, selecting, or deselecting networks. To persist, use: netbird service install --disable-networks")
-	cmd.Flags().BoolVar(&enableJSONSocket, "enable-json-socket", false, "Enables the HTTP/JSON API socket served by grpc-gateway. To persist, use: netbird service install --enable-json-socket")
-	cmd.Flags().StringVar(&jsonSocket, "json-socket", defaultJSONSocket, "HTTP/JSON API socket address unix://path. tcp://host:port is deprecated: it carries no caller identity, so the daemon refuses every request on it. Requires --enable-json-socket to serve. To persist, use: netbird service install --enable-json-socket --json-socket")
+	cmd.Flags().BoolVar(&captureEnabled, "enable-capture", false, "Enables packet capture via 'netbird debug capture'. To persist, use: musubi service install --enable-capture")
+	cmd.Flags().BoolVar(&networksDisabled, "disable-networks", false, "Disables network selection. If enabled, the client will not allow listing, selecting, or deselecting networks. To persist, use: musubi service install --disable-networks")
+	cmd.Flags().BoolVar(&enableJSONSocket, "enable-json-socket", false, "Enables the HTTP/JSON API socket served by grpc-gateway. To persist, use: musubi service install --enable-json-socket")
+	cmd.Flags().StringVar(&jsonSocket, "json-socket", defaultJSONSocket, "HTTP/JSON API socket address unix://path. tcp://host:port is deprecated: it carries no caller identity, so the daemon refuses every request on it. Requires --enable-json-socket to serve. To persist, use: musubi service install --enable-json-socket --json-socket")
 
 	allowGroupDesc := `Restricts the daemon control socket and the JSON socket to the given group. ` +
 		`Accounts outside it cannot connect at all, so nothing the daemon exposes is reachable from them. ` +
@@ -133,7 +133,7 @@ func addDaemonFlags(cmd *cobra.Command) {
 		`Takes a group name, or a numeric GID on Unix and a SID on Windows; ` +
 		`Unix accepts a single group, Windows a comma-separated list of groups or accounts. ` +
 		`Names are resolved when the service is installed, LDAP, SSSD and Active Directory groups included. ` +
-		`To persist, use: netbird service install --allow-group <group>`
+		`To persist, use: musubi service install --allow-group <group>`
 	cmd.Flags().StringSliceVar(&allowGroups, "allow-group", nil, allowGroupDesc)
 }
 
@@ -145,8 +145,8 @@ func newProgram(ctx context.Context, cancel context.CancelFunc) *program {
 func newSVCConfig() (*service.Config, error) {
 	config := &service.Config{
 		Name:        serviceName,
-		DisplayName: "Netbird",
-		Description: "NetBird mesh network client",
+		DisplayName: "Musubi",
+		Description: "Musubi mesh network client",
 		Option:      make(service.KeyValue),
 		EnvVars:     make(map[string]string),
 	}
