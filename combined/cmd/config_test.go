@@ -1230,3 +1230,14 @@ func TestLoadConfigDefaultsManagementDNSDomainToExposedHost(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "netbird.example.com", cfg.Management.DnsDomain)
 }
+
+func TestLoadConfigEmptyStunPortsDisablesLocalSTUN(t *testing.T) {
+	clearCombinedConfigEnvironment(t)
+	cfg, err := LoadConfig(writeCombinedConfig(t, "config.yaml",
+		legacyCombinedServerFile+"  stunPorts: []\n"))
+	require.NoError(t, err)
+	assert.NotNil(t, cfg.Server.StunPorts)
+	assert.Empty(t, cfg.Server.StunPorts)
+	assert.False(t, cfg.Relay.Stun.Enabled)
+	assert.Empty(t, cfg.Management.Stuns)
+}

@@ -324,8 +324,8 @@ func (c *CombinedConfig) ApplySimplifiedDefaults() {
 	hasExternalSignal := c.Server.SignalURI != ""
 	hasExternalStuns := len(c.Server.Stuns) > 0
 
-	// Default stunPorts to [3478] if not specified and no external STUN
-	if len(c.Server.StunPorts) == 0 && !hasExternalStuns {
+	// Default stunPorts to [3478] if unset and no external STUN; an explicit empty list disables local STUN.
+	if c.Server.StunPorts == nil && !hasExternalStuns {
 		c.Server.StunPorts = []int{3478}
 	}
 

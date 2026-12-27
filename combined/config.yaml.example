@@ -23,7 +23,7 @@ server:
   # Optional private DNS domain for peer names. Defaults to the exposed address host.
   # dnsDomain: "musubi.internal"
 
-  # STUN server ports (defaults to [3478] if not specified; set 'stuns' to use external)
+  # STUN server ports (omit for [3478]; set [] to disable local STUN)
   # stunPorts:
   #   - 3478
 
